@@ -48,6 +48,10 @@ public class TDPlanet {
             enemyCoreSpawnReplace = true;
             allowLaunchLoadout = true;
             allowLaunchToNumbered = false;
+            // PlanetRenderer uses a fixed 20,000-vertex batch for orbit rings.
+            // Other content mods can greatly increase the sun's totalRadius,
+            // which makes this planet inherit an orbit too large for that batch.
+            drawOrbit = false;
             ruleSetter = r -> {
                 r.enemyCoreBuildRadius = 1;
                 r.bannedBlocks.addAll(Blocks.launchPad, Blocks.smite, EUBlocks.breaker, EUBlocks.quantumDomain);
