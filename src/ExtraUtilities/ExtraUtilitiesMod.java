@@ -277,7 +277,30 @@ public class ExtraUtilitiesMod extends Mod{
 
         Log.info("Extra Utilities: building rand subtitle...");
 
+        // Re-load mod icons and block regions after the final atlas is installed.
+        Events.on(AtlasPackEvent.class, e -> {
+            reloadIcons(content.items());
+            reloadIcons(content.liquids());
+            reloadIcons(content.blocks());
+            reloadIcons(content.units());
+            reloadIcons(content.statusEffects());
+
+            for(var block : content.blocks()){
+                if(block.minfo != null && block.minfo.mod != null && ModName.equals(block.minfo.mod.name)){
+                    block.load();
+                }
+            }
+        });
+
         //Events.on(ClientLoadEvent.class, e -> hookWriteController());
+    }
+
+    private static <T extends UnlockableContent> void reloadIcons(Seq<T> sequence){
+        for(var item : sequence){
+            if(item.minfo != null && item.minfo.mod != null && ModName.equals(item.minfo.mod.name)){
+                item.loadIcon();
+            }
+        }
     }
 
     public Graphics.Cursor newCursor(String filename){
