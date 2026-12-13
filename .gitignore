@@ -1,0 +1,20 @@
+# Gradle
+build/
+.gradle/
+gradle.properties
+local.properties
+
+# IDE
+*.iml
+.idea/
+.classpath
+.project
+.settings/
+
+# Compiled output
+*.jar
+*.class
+
+# OS
+.DS_Store
+Thumbs.db
