@@ -66,21 +66,26 @@ task jarAndroid {
 
         def classpathFiles = (
             configurations.compileClasspath.files +
-            configurations.runtimeClasspath.files +
-            [new File(platformRoot, "android.jar")]
-        ).collect { it.absolutePath }.join(File.pathSeparator)
+            configurations.runtimeClasspath.files
+        ).unique()
+
+        def androidJarFile = new File(platformRoot, "android.jar")
 
         delete dexDir, androidJar
         dexDir.mkdirs()
 
         exec {
-            commandLine(
+            def args = [
                 new File(buildTools, "d8").absolutePath,
-                "--classpath", classpathFiles,
+                "--lib", androidJarFile.absolutePath,
                 "--min-api", "14",
-                "--output", dexDir.absolutePath,
-                desktopJar.absolutePath
-            )
+                "--output", dexDir.absolutePath
+            ]
+            classpathFiles.each { dependency ->
+                args.addAll(["--classpath", dependency.absolutePath])
+            }
+            args.add(desktopJar.absolutePath)
+            commandLine(args)
         }
 
         // D8 writes classes.dex into a directory; Mindustry expects that dex
