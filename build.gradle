@@ -50,20 +50,14 @@ task jarAndroid {
             throw new GradleException("No valid Android SDK found. Ensure that ANDROID_HOME is set.")
         }
 
-        def platformsDir = new File(sdkRoot, "platforms")
-        def platformRoot = platformsDir.listFiles()?.find { f ->
-            new File(f, "android.jar").exists()
-        }
-        if (!platformRoot) {
-            throw new GradleException("No Android platform with android.jar was found.")
+        def platformRoot = new File(sdkRoot, "platforms/android-34")
+        if (!new File(platformRoot, "android.jar").exists()) {
+            throw new GradleException("Android platform 34 is missing. Install platforms;android-34.")
         }
 
-        def buildToolsDir = new File(sdkRoot, "build-tools")
-        def buildTools = buildToolsDir.listFiles()?.findAll { f ->
-            new File(f, "d8").exists()
-        }?.sort { a, b -> a.name <=> b.name }?.last()
-        if (!buildTools) {
-            throw new GradleException("No Android build-tools installation containing d8 was found.")
+        def buildTools = new File(sdkRoot, "build-tools/34.0.0")
+        if (!new File(buildTools, "d8").exists()) {
+            throw new GradleException("Android build-tools 34.0.0 is missing. Install build-tools;34.0.0.")
         }
 
         def desktopJar = file("$buildDir/libs/${project.archivesBaseName}Desktop.jar")
