@@ -22,8 +22,8 @@ breaker4.category = Category.effect;
 const lib = require("blib");
 const items = require("game/items");
 breaker4.requirements = ItemStack.with(
-    items.lightninAlloy, 50 + (lib.hardMod ? 25 : 0),
-    Items.surgeAlloy, 30
+    items.lightninAlloy, 100 + (lib.hardMod ? 50 : 0),
+    Items.surgeAlloy, 60
 );
 breaker4.buildVisibility = BuildVisibility.shown;
 breaker4.rotate = true;
