@@ -30,6 +30,7 @@ breaker2.requirements = ItemStack.with(
     items.lightninAlloy, 40 + (lib.hardMod ? 20 : 0)
 );
 breaker2.buildVisibility = BuildVisibility.shown;
+breaker2.alwaysUnlocked = true;
 breaker2.rotate = true;
 breaker2.drawArrow = false;
 breaker2.update = true;
