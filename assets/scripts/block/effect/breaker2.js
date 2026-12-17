@@ -27,7 +27,7 @@ breaker2.category = Category.effect;
 const lib = require("blib");
 const items = require("game/items");
 breaker2.requirements = ItemStack.with(
-    items.lightninAlloy, 20 + (lib.hardMod ? 10 : 0)
+    items.lightninAlloy, 40 + (lib.hardMod ? 20 : 0)
 );
 breaker2.buildVisibility = BuildVisibility.shown;
 breaker2.rotate = true;
