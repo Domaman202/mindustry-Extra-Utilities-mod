@@ -26,6 +26,7 @@ breaker3.requirements = ItemStack.with(
     Items.silicon, 160
 );
 breaker3.buildVisibility = BuildVisibility.shown;
+breaker3.alwaysUnlocked = true;
 breaker3.rotate = true;
 breaker3.drawArrow = false;
 breaker3.update = true;
