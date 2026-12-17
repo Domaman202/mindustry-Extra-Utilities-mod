@@ -19,7 +19,12 @@ const breaker3 = extend(Block, "breaker3", {
 
 breaker3.size = 1;
 breaker3.category = Category.effect;
-breaker3.requirements = ItemStack.with();
+const lib = require("blib");
+const items = require("game/items");
+breaker3.requirements = ItemStack.with(
+    items.lightninAlloy, 30 + (lib.hardMod ? 15 : 0),
+    Items.silicon, 80
+);
 breaker3.buildVisibility = BuildVisibility.shown;
 breaker3.rotate = true;
 breaker3.drawArrow = false;
