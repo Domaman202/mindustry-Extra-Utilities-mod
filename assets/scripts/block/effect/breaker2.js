@@ -24,7 +24,11 @@ const breaker2 = extend(Block, "breaker2", {
 
 breaker2.size = 1;
 breaker2.category = Category.effect;
-breaker2.requirements = ItemStack.with();
+const lib = require("blib");
+const items = require("game/items");
+breaker2.requirements = ItemStack.with(
+    items.lightninAlloy, 20 + (lib.hardMod ? 10 : 0)
+);
 breaker2.buildVisibility = BuildVisibility.shown;
 breaker2.rotate = true;
 breaker2.drawArrow = false;
