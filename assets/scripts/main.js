@@ -65,6 +65,8 @@ if(!onlyPlugIn) {
     require("block/effect/LiquidUnloader");
     require("block/effect/speeder");
     require("block/effect/breaker2");
+    require("block/effect/breaker3");
+    require("block/effect/breaker4");
     /*require("block/effect/cure");
     require("block/effect/unitA");
     require("block/effect/lighthouse");*/
