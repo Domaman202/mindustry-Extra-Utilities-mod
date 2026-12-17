@@ -26,6 +26,7 @@ breaker4.requirements = ItemStack.with(
     Items.surgeAlloy, 60
 );
 breaker4.buildVisibility = BuildVisibility.shown;
+breaker4.alwaysUnlocked = true;
 breaker4.rotate = true;
 breaker4.drawArrow = false;
 breaker4.update = true;
