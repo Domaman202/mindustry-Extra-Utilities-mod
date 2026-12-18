@@ -59,7 +59,8 @@ breaker3.buildType = prov(() => {
                 timer += Time.delta;
                 if(timer >= timerBreak){
                     Call.removeTile(target);
-                    this.kill();
+                    target = null;
+                    timer = 0;
                 }
             }
         },
