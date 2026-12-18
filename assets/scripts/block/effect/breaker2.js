@@ -38,7 +38,7 @@ breaker2.solid = true;
 breaker2.destructible = true;
 breaker2.rebuildable = false;
 // Reuse the original breaker's texture.
-breaker2.region = Core.atlas.find("breaker");
+breaker2.region = Core.atlas.find("breaker2");
 
 breaker2.buildType = prov(() => {
     var timer = 0;

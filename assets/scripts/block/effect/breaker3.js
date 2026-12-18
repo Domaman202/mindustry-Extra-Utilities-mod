@@ -33,7 +33,7 @@ breaker3.update = true;
 breaker3.solid = true;
 breaker3.destructible = true;
 breaker3.rebuildable = false;
-breaker3.region = Core.atlas.find("breaker");
+breaker3.region = Core.atlas.find("breaker3");
 
 breaker3.buildType = prov(() => {
     var timer = 0;
